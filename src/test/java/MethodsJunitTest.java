@@ -1,4 +1,7 @@
 import org.junit.jupiter.api.Test;
+
+import java.lang.reflect.Method;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class MethodsJunitTest {
@@ -9,6 +12,11 @@ public class MethodsJunitTest {
             return false;
         }
         s = s.replace(" ", "");
+        s = s.replace("!","");
+        s = s.replace("?","");
+        s = s.replace(".","");
+        if(s.length() == 1)
+            return false;
         StringBuilder sb = new StringBuilder(s);
         sb.reverse();
         String rev = sb.toString();
@@ -56,18 +64,29 @@ void testIsPalindrom(){
 
             @Test
     public void testInserForm(){
-               // fail("Not yet implemented");
+               String res = MethodsJunitTest.insertFrom("Hello", 5, "world");
+                assertEquals("Hello world", res);
+               res = MethodsJunitTest.insertFrom("World", 0, "Hello");
+                assertEquals("Hello world", res);
             }
 
 }
 
 /*
 
-assertFalse(isPalindrome("hello"));
-                assertTrue(isPalindrome("level"));
+Home work TDD
+1.
+public static int parseAndSum(String s1, String s2){
+return 0;
+}
+S1-> 13   S2-> 2
+12 +3 = 15
+return 15
 
-        res = MethodsJunitTest.isPalindrome("\"Name now one man\"");
-assertTrue(res);
+in case any error if s1 or s2 null or "" or " " or "abc" -> return 0
+
+Create tests!
+
 
 if(s == null || s.isBlank()){
     return false;    // in methods rein machen
